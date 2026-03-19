@@ -5,17 +5,17 @@ import type { RouteRecordRaw } from "vue-router";
 const routes: Array<RouteRecordRaw> = [
   {
     path: "/",
-    name: "button",
-    component: () => import("../components/button/Button.vue"),
+    name: "testAll",
+    component: () => import("../../example/testAll.vue"),
   },
   {
-    path: "/example",
-    name: "example",
+    path: "/single",
+    name: "single",
     children: [
       {
-        path: "button",
-        name: "example-button",
-        component: () => import("../../example/button.vue"),
+        path: "cesiumMap",
+        name: "single-cesiumMap",
+        component: () => import("../components/cesiumMap/CesiumMap.vue"),
       },
     ],
   },
