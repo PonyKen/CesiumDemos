@@ -1,9 +1,10 @@
 import { defineConfig } from "vite";
 import vue from "@vitejs/plugin-vue";
+import cesium from "vite-plugin-cesium";
 import path from "path";
 
 export default defineConfig({
-  plugins: [vue()],
+  plugins: [vue(), cesium()],
   server: {
     host: "0.0.0.0",
     cors: true,
@@ -19,19 +20,20 @@ export default defineConfig({
     outDir: "build",
     cssCodeSplit: true,
     rollupOptions: {
-      external: ["vue", "vue-router", "element-plus"],
+      external: ["vue", "vue-router", "element-plus", "cesium"],
       output: {
         globals: {
           vue: "Vue",
           "vue-router": "VueRouter",
           "element-plus": "ElementPlus",
+          cesium: "Cesium",
         },
       },
     },
     lib: {
       entry: path.resolve(__dirname, "./packages/components/index.ts"),
       name: "index",
-      fileName: (format) => `bq-design.${format}.js`,
+      fileName: (format) => `my-cesium-tools.${format}.js`,
       formats: ["es", "cjs"],
     },
   },

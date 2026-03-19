@@ -175,6 +175,6 @@ import "../build/index.css";
 ### （6）发布
 
 ```bash
-npm publish 
+npm publish --access public
 ```
 
