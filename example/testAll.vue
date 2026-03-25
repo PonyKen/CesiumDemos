@@ -1,6 +1,6 @@
 <template>
   <div class="container">
-    <CesiumMap :accessToken="accessToken"></CesiumMap>
+    <CesiumMap :accessToken="accessToken" :baseMapConfig="baseMapConfig" :isTerrain="isTerrain"></CesiumMap>
   </div>
 </template>
 
@@ -16,7 +16,14 @@ import "cesium/Build/Cesium/Widgets/widgets.css";
 window.Cesium = Cesium;
 
 const accessToken =
-  "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJqdGkiOiIyYTkyODY2NC1mN2Y0LTQ4ZWItYjg0Ni0yZDI5ODhlODViYjIiLCJpZCI6MjUxMTE0LCJpYXQiOjE3MzI5NzM0NDR9.0bZsI7DxckoYjYbUypI2smaTpLiTXLDPP-HgsvoR198";
+  "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJqdGkiOiJhMTcxYmZmMi02NzI5LTRhY2YtYWYxYS01NTBjN2I2M2QyNDMiLCJpZCI6MjUxMTE0LCJpYXQiOjE3NzQ0NDY1ODN9.6iGDOc_ZTnNvqF7PjF_m9M83Wb_49xvQn1SwEUN9Mh4";
+
+  // 地图底图配置
+const baseMapConfig = {
+  baseMapType: "gaode-sat",
+  // mapToken: "74cd71da604d3f0d784a1889fbfd0e38",
+};
+const isTerrain = true
 </script>
 
 <style lang="less" scoped>
